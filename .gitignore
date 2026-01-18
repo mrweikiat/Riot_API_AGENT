@@ -1,0 +1,27 @@
+# --- SECRETS (CRITICAL) ---
+# Never commit these or your keys will be stolen
+.env
+.env.local
+*.env
+
+# --- Maven Build Folders ---
+# These are generated when you compile code
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# --- IntelliJ IDEA ---
+# Your personal editor settings
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- macOS System Files ---
+.DS_Store
+
+# --- Logs ---
+*.log
