@@ -22,7 +22,13 @@ public class RiotTools {
     private static final OkHttpClient client = new OkHttpClient();
     private static final ObjectMapper mapper = new ObjectMapper();
 
-    // --- TOOL 1: ACCOUNT CHECKER ---
+    /**
+     * Function to check if an input is a valid riot account.
+     *
+     * @param gameName ID of a riot player
+     * @param tagLine Tag line of a riot player (eg.: #ic2)
+     * @return a valid PUUID of a valid riot acoount.
+     */
     @Schema(description = "Checks if a Riot Account exists and returns its PUUID.")
     public static Map<String, String> scoutPlayer(
             @Schema(name = "gameName", description = "Riot ID Name") String gameName,
@@ -41,7 +47,12 @@ public class RiotTools {
         }
     }
 
-    // --- TOOL 2: GENERAL WINRATE (RESTORED) ---
+    /**
+     * Function to get a win rate in percentage of a particular player with a valid PUUID.
+     *
+     * @param puuid Unique id of a riot player.
+     * @return Map of the total games played, wins, loses and win rate.
+     */
     @Schema(description = "Calculates overall winrate from the last 50 matches.")
     public static Map<String, String> getWinRate(
             @Schema(name = "puuid", description = "The player's PUUID") String puuid
@@ -102,7 +113,12 @@ public class RiotTools {
         }
     }
 
-    // --- TOOL 3: CHAMPION MASTERY ANALYSIS ---
+    /**
+     * Function to get a player's most played champion and their winrates
+     *
+     * @param puuid Unique id of a valid riot account.
+     * @return List of champions and their respective win rates in descending order.
+     */
     @Schema(description = "Analyzes the last 50 matches to find most played champions and their winrates.")
     public static Map<String, String> getChampionStats(
             @Schema(name = "puuid", description = "The player's PUUID") String puuid
